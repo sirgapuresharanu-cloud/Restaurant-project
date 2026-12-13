@@ -1,0 +1,552 @@
+
+/* =================================
+   MOON LIGHT RESTAURANT
+   Navy • Cream • Coral
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
+:root {
+    --navy: #101A2C;
+    --navy-light: #1D2B42;
+    --navy-card: #17243A;
+    --cream: #F5EBD7;
+    --cream-muted: #C9C0B0;
+    --coral: #FF7867;
+    --coral-hover: #FF9586;
+    --border: rgba(245, 235, 215, 0.12);
+    --shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+.header {
+    width: 100%;
+    min-height: 85px;
+    padding: 18px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(16, 26, 44, 0.92);
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    text-decoration: none;
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo::first-letter {
+    color: var(--coral);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--cream-muted);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--coral);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 620px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 85% 40%,
+            rgba(255, 120, 103, 0.16),
+            transparent 30%
+        ),
+        linear-gradient(
+            120deg,
+            #101A2C 20%,
+            #1D2B42 100%
+        );
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border: 1px solid rgba(255, 120, 103, 0.2);
+    border-radius: 50%;
+    right: 12%;
+    top: 20%;
+    box-shadow:
+        0 0 0 35px rgba(255, 120, 103, 0.025),
+        0 0 0 70px rgba(255, 120, 103, 0.02);
+}
+
+.hero > div {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.eyebrow {
+    color: var(--coral);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(55px, 7vw, 90px);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    color: var(--coral);
+}
+
+.hero-copy {
+    color: var(--cream-muted);
+    font-size: 17px;
+    margin: 25px 0 35px;
+    max-width: 420px;
+}
+
+/* PRIMARY BUTTON */
+
+.primary-link {
+    display: inline-block;
+    text-decoration: none;
+    background: var(--coral);
+    color: var(--navy);
+    padding: 15px 32px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.primary-link:hover {
+    background: var(--cream);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(255, 120, 103, 0.2);
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding: 100px 8%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 25px;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 45px);
+    line-height: 1.2;
+}
+
+.section-heading > p {
+    color: var(--cream-muted);
+    font-size: 14px;
+}
+
+/* MENU GRID */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+/* MENU CARDS */
+
+.menu-card {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: 0.35s ease;
+    box-shadow: var(--shadow);
+}
+
+.menu-card:hover {
+    transform: translateY(-9px);
+    border-color: var(--coral);
+}
+
+.menu-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: 0.4s ease;
+}
+
+.menu-card:hover img {
+    transform: scale(1.04);
+}
+
+.menu-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: var(--cream);
+    margin: 20px 20px 8px;
+}
+
+.menu-card p {
+    color: var(--cream-muted);
+    font-size: 14px;
+    margin: 0 20px 15px;
+}
+
+.menu-card .price {
+    color: var(--coral);
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 20px 18px;
+}
+
+.menu-card button {
+    margin: 0 20px 22px;
+    width: calc(100% - 40px);
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background: var(--coral);
+    color: var(--navy);
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.menu-card button:hover {
+    background: var(--cream);
+    transform: translateY(-2px);
+}
+
+/* CART SECTION */
+
+.cart-section {
+    background: #131F33;
+}
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.cart-card,
+.checkout-card {
+    background: var(--navy-card);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.cart-card p {
+    color: var(--cream-muted);
+}
+
+/* CHECKOUT FORM */
+
+.checkout-card label {
+    display: block;
+    color: var(--cream);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.checkout-card input {
+    width: 100%;
+    padding: 14px;
+    background: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    color: var(--cream);
+    font-family: inherit;
+    margin-bottom: 25px;
+    transition: 0.3s ease;
+}
+
+.checkout-card input::placeholder {
+    color: #77849A;
+}
+
+.checkout-card input:focus {
+    border-color: var(--coral);
+    box-shadow: 0 0 0 3px rgba(255, 120, 103, 0.12);
+}
+
+/* TOTAL */
+
+.total-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    margin-bottom: 15px;
+    color: var(--cream-muted);
+}
+
+.total-row strong {
+    color: var(--coral);
+    font-size: 25px;
+}
+
+/* ORDER BUTTON */
+
+.order-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: var(--coral);
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.order-button:hover {
+    background: var(--cream);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 120, 103, 0.15);
+}
+
+.message {
+    color: var(--coral);
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* CART ITEMS */
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--cream);
+}
+
+.cart-item button {
+    background: var(--coral);
+    color: var(--navy);
+    padding: 7px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px 8%;
+    text-align: center;
+    background: #0B1423;
+    color: var(--cream-muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--navy);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--navy-light);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--coral);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero::after {
+        right: -150px;
+        opacity: 0.5;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 16px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    nav {
+        gap: 22px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 520px;
+        padding: 80px 6%;
+    }
+
+    .hero h1 {
+        font-size: 55px;
+    }
+
+    .hero-copy {
+        font-size: 15px;
+    }
+
+    .section {
+        padding: 70px 6%;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-card,
+    .checkout-card {
+        padding: 22px;
+    }
+}
+
+.food-info {
+    padding: 20px;
+}
+
+.food-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.food-info p:not(.price) {
+    color: var(--cream-muted);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.food-info .price {
+    color: var(--coral);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.add-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background: var(--coral);
+    color: var(--navy);
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 5px;
+    background: var(--coral);
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.order-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
